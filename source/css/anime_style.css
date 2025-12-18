@@ -1,0 +1,74 @@
+:root {
+  --anime-pink-1: #ff9a9e;
+  --anime-pink-2: #fecfef;
+  --anime-purple-1: #a18cd1;
+  --anime-purple-2: #fbc2eb;
+  --anime-blue-1: #84fab0;
+  --anime-blue-2: #8fd3f4;
+  
+  /* Default Theme: Sakura */
+  --theme-color: #ff9a9e;
+  --banner-overlay: rgba(255, 154, 158, 0.3);
+}
+
+[data-user-color-scheme="dark"] {
+  --theme-color: #a18cd1;
+  --banner-overlay: rgba(0, 0, 0, 0.5);
+}
+
+/* Video Background */
+#banner-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+#banner-video.loaded {
+  opacity: 1;
+}
+
+/* Blur Effect Control */
+.banner-blur-0 { filter: blur(0px); }
+.banner-blur-5 { filter: blur(5px); }
+.banner-blur-10 { filter: blur(10px); }
+
+/* Sakura Canvas */
+#sakura_canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Cursor Particles */
+.cursor-particle {
+  position: absolute;
+  pointer-events: none;
+  animation: fadeOut 1s linear forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+/* Theme Override */
+.navbar {
+  background-color: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(10px);
+}
+
+.banner-mask {
+  background: var(--banner-overlay) !important;
+}
