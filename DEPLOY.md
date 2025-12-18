@@ -1,6 +1,23 @@
 # Deployment Guide
 
-## 1. Cloudflare Pages Deployment (Recommended)
+## 1. GitHub Pages Deployment
+
+### Option A: GitHub Actions (Recommended)
+This project is configured with a GitHub Action (`.github/workflows/pages.yml`) to automatically deploy to GitHub Pages when you push to the `master` or `main` branch.
+
+1.  **Push to GitHub**:
+    ```bash
+    git remote add origin https://github.com/your-username/your-repo.git
+    git branch -M main
+    git push -u origin main
+    ```
+2.  **Configure Repository**:
+    - Go to Repository **Settings** -> **Pages**.
+    - Under **Build and deployment**, select **Source** as **GitHub Actions**.
+    - The deployment will trigger automatically on the next push.
+
+### Option B: Cloudflare Pages (Alternative)
+
 
 1.  **Push to GitHub**:
     - Push this repository to your GitHub account.
